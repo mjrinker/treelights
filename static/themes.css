@@ -1,0 +1,429 @@
+@font-face{font-family:"Alfa Slab One";font-weight:400;font-display:swap;src:url(/static/fonts/AlfaSlabOne-400.woff2) format("woff2")}
+@font-face{font-family:"Bricolage Grotesque";font-weight:500 800;font-display:swap;src:url(/static/fonts/BricolageGrotesque-500_800.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:500;font-display:swap;src:url(/static/fonts/IBMPlexMono-500.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:600;font-display:swap;src:url(/static/fonts/IBMPlexMono-600.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans Condensed";font-weight:500;font-display:swap;src:url(/static/fonts/IBMPlexSansCondensed-500.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans Condensed";font-weight:600;font-display:swap;src:url(/static/fonts/IBMPlexSansCondensed-600.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans Condensed";font-weight:700;font-display:swap;src:url(/static/fonts/IBMPlexSansCondensed-700.woff2) format("woff2")}
+@font-face{font-family:"Oswald";font-weight:500 600;font-display:swap;src:url(/static/fonts/Oswald-500_600.woff2) format("woff2")}
+@font-face{font-family:"Lilita One";font-weight:400;font-display:swap;src:url(/static/fonts/LilitaOne-400.woff2) format("woff2")}
+@font-face{font-family:"Nunito";font-weight:600 800;font-display:swap;src:url(/static/fonts/Nunito-600_800.woff2) format("woff2")}
+@font-face{font-family:"Press Start 2P";font-weight:400;font-display:swap;src:url(/static/fonts/PressStart2P-400.woff2) format("woff2")}
+@font-face{font-family:"VT323";font-weight:400;font-display:swap;src:url(/static/fonts/VT323-400.woff2) format("woff2")}
+@font-face{font-family:"Playfair Display";font-style:italic;font-weight:600;font-display:swap;src:url(/static/fonts/PlayfairDisplay-600i.woff2) format("woff2")}
+@font-face{font-family:"Playfair Display";font-weight:700;font-display:swap;src:url(/static/fonts/PlayfairDisplay-700.woff2) format("woff2")}
+@font-face{font-family:"Karla";font-weight:500 700;font-display:swap;src:url(/static/fonts/Karla-500_700.woff2) format("woff2")}
+
+/* Themes. index.html holds the layout; each theme here sets the colors and restyles the pieces.
+   The theme is chosen with <html data-theme="modern|remote|tree|box|sweater|pixel|globe">. Modern is the default. */
+
+/* ================= modern: flat and quiet, light or dark ================= */
+:root{
+  color-scheme:light;
+  --bg:#f4f4f2; --card:#ffffff; --line:#dedfdb; --text:#17181a; --mute:#5d6066;
+  --accent:#146c4a; --on-accent:#ffffff; --accent-text:#146c4a; --bad:#b3261e;
+  --tip:#f4f4f2; --nav:#ffffff; --key:#ffffff; --seg:#e7e8e4;
+  --c-ok:#137a3b; --c-good:#4d7c0f; --c-warn:#8a5a00; --c-bad:#b3261e; --c-blue:#1d5fbf;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --head:var(--font);
+  --radius:12px;
+}
+[data-theme=modern][data-mode=dark]{
+  color-scheme:dark;
+  --bg:#101113; --card:#1b1d20; --line:#303338; --text:#ececee; --mute:#a2a6ad;
+  --accent:#52c394; --on-accent:#08150f; --accent-text:#6fd3a8; --bad:#ff8a80;
+  --tip:#232629; --nav:#17181b; --key:#1b1d20; --seg:#26282c;
+  --c-ok:#55d68b; --c-good:#a6d95b; --c-warn:#ffc247; --c-bad:#ff8a80; --c-blue:#6fb0ff;
+}
+h1{font-weight:700;letter-spacing:-.02em}
+h2{font-size:.85rem;font-weight:600}
+.card h3,dialog h3{font-weight:600}
+
+/* grouped controls: power and brightness read as one segmented bar */
+:root:not([data-theme]) .row,[data-theme=modern] .row{background:var(--seg);padding:4px;gap:4px;border-radius:calc(var(--radius) + 2px)}
+:root:not([data-theme]) .row .btn,[data-theme=modern] .row .btn{border:0;background:transparent;border-radius:10px;min-height:48px;font-size:1rem}
+:root:not([data-theme]) .row .btn.current,[data-theme=modern] .row .btn.current{background:var(--accent);color:var(--on-accent);box-shadow:none}
+[data-theme=modern] .row .btn.current .tbadge{color:var(--on-accent)}
+[data-theme=modern] .row .btn.is-hidden{outline:1px dashed var(--mute);outline-offset:-3px}
+[data-theme=modern] .btn.current:not(.row .btn){border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+[data-theme=modern] .mode.current b{color:var(--accent-text)}
+[data-theme=modern] .sw{width:40px;height:40px;box-shadow:inset 0 0 0 1px #8885}
+
+.hero-modern{display:flex;align-items:center;gap:12px;padding:6px 0 2px}
+.hero-modern .lamp{width:12px;height:12px;border-radius:50%;background:var(--line);flex:none}
+.hero-modern .lamp.on{background:var(--accent)}
+.hero-modern b{display:block;font-size:1.25rem;letter-spacing:-.01em}
+.hero-modern span{color:var(--mute);font-size:.92rem}
+
+/* ================= remote: a physical gadget ================= */
+[data-theme=remote]{
+  color-scheme:light;
+  --bg:#d8d5cd; --card:#e6e3dc; --line:#a9a59b; --text:#1c1b19; --mute:#454340;
+  --accent:#e2571e; --on-accent:#1c1b19; --accent-text:#8f300a; --bad:#8f1d0b;
+  --tip:#f2f0ea; --nav:#cbc7be; --key:#eeebe4; --seg:#b9b5ac;
+  --c-ok:#14602d; --c-good:#3f6212; --c-warn:#7a4a00; --c-bad:#8f1d0b; --c-blue:#134a99;
+  --font:"IBM Plex Sans Condensed","Arial Narrow",sans-serif; --head:var(--font);
+  --radius:10px; --shadow:#8f8b82;
+}
+[data-theme=remote] h1{font-size:1rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+[data-theme=remote] h2{font-size:.75rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+[data-theme=remote] .logo{display:none}
+[data-theme=remote] .btn,[data-theme=remote] .pill,[data-theme=remote] .acts button,[data-theme=remote] .foot button,
+[data-theme=remote] .addrow button,[data-theme=remote] .nfield button{background:var(--key);border:0;box-shadow:0 3px 0 var(--shadow);font-weight:600}
+[data-theme=remote] .btn:active,[data-theme=remote] .pill:active,[data-theme=remote] .acts button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--shadow)}
+[data-theme=remote] .pill.on,[data-theme=remote] .foot .primary,[data-theme=remote] .btn.current{background:var(--accent);color:var(--on-accent);box-shadow:0 3px 0 #9e3a10}
+[data-theme=remote] .btn.current .tbadge,[data-theme=remote] .btn.current small{color:var(--on-accent)}
+[data-theme=remote] .row{gap:10px}
+[data-theme=remote] .row .btn{border-radius:28px;min-height:56px;font-family:"IBM Plex Mono",monospace}
+[data-theme=remote] .row .btn[data-a=on]{background:var(--accent);color:var(--on-accent);box-shadow:0 4px 0 #9e3a10;font:700 1.25rem var(--font);letter-spacing:.1em;text-transform:uppercase}
+[data-theme=remote] .row .btn[data-a=off]{background:#2f2e2b;color:#f4f2ec;box-shadow:0 4px 0 #11110f;font:700 1.25rem var(--font);letter-spacing:.1em;text-transform:uppercase}
+[data-theme=remote] .row .btn[data-a=on].current,[data-theme=remote] .row .btn[data-a=off].current{outline:3px solid #1c1b19;outline-offset:3px}
+[data-theme=remote] .row .btn[data-a^=timer].current{background:#2f2e2b;color:#c9f27b;box-shadow:0 3px 0 #11110f}
+[data-theme=remote] .row .btn[data-a^=timer].current .tbadge{color:#c9f27b}
+[data-theme=remote] .grid{gap:12px}
+[data-theme=remote] .mode{min-height:84px;padding:9px 10px;align-items:stretch;justify-content:flex-end;text-align:left;color:var(--text)}
+[data-theme=remote] .mode .sw{position:absolute;top:15px;right:10px;width:30px;height:8px;border-radius:4px;box-shadow:0 0 0 1px #0005}
+[data-theme=remote] .mode .lbl{display:flex;flex-direction:column;justify-content:space-between;height:100%;text-align:left;font-size:.9rem;font-weight:600;line-height:1.1}
+[data-theme=remote] .mode .lbl b{font:600 1.1rem "IBM Plex Mono",monospace}
+[data-theme=remote] .mode.current{background:#ffb48f;color:var(--text)}
+[data-theme=remote] .editing .btn::after{top:auto;bottom:7px}
+[data-theme=remote] .card{border:0;box-shadow:0 3px 0 var(--shadow)}
+[data-theme=remote] .tabs{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.75rem}
+[data-theme=remote] .tabs .pill{background:none;box-shadow:none;border-top:4px solid transparent;border-radius:0}
+[data-theme=remote] .tabs .pill.on{background:none;box-shadow:none;border-top-color:var(--accent);color:var(--text)}
+
+.hero-remote{background:#1e211c;color:#c9f27b;border-radius:6px;padding:12px 16px;font-family:"IBM Plex Mono",monospace;box-shadow:inset 0 2px 6px #000a,0 1px 0 #fff9}
+.hero-remote .cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px 8px}
+.hero-remote .cols>:nth-child(3n+2){text-align:center}
+.hero-remote .cols>:nth-child(3n){text-align:right}
+.hero-remote small{font-size:.7rem;color:#9db56e;letter-spacing:.08em}
+.hero-remote strong{font-size:1.75rem;font-weight:600;line-height:1.25;white-space:nowrap}
+.hero-remote .name{border-top:1px solid #3a4230;padding-top:8px;margin-top:6px;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase}
+.hero-remote .tbadge{display:inline;margin:0;font-size:1.2rem;color:inherit}
+
+/* ================= tree: the tree itself is the screen ================= */
+[data-theme=tree]{
+  color-scheme:light;
+  --bg:#f5f1ff; --card:#ffffff; --line:#d5ceec; --text:#0c1230; --mute:#4d5580;
+  --accent:#ffcf5c; --on-accent:#0c1230; --accent-text:#6b4a00; --bad:#a8201a;
+  --tip:#f5f1ff; --nav:#0c1230; --key:#ffffff; --seg:#e8e1fb;
+  --c-ok:#11703a; --c-good:#47700f; --c-warn:#815300; --c-bad:#a8201a; --c-blue:#1c55b0;
+  --font:"Bricolage Grotesque",system-ui,sans-serif; --head:var(--font);
+  --radius:22px;
+}
+[data-theme=tree] h1,[data-theme=tree] h2,[data-theme=tree] h3{font-weight:800}
+[data-theme=tree] h2{font-size:1.1rem;color:var(--text)}
+[data-theme=tree] .logo{display:none}
+[data-theme=tree] header{background:#0c1230;color:#eef0ff;margin:calc(-1 * (env(safe-area-inset-top,0px) + 14px)) -16px 16px;
+  padding:calc(env(safe-area-inset-top,0px) + 16px) 22px 14px;border-radius:0 0 28px 28px}
+[data-theme=tree] body[data-tab=lights] header{border-radius:0;margin-bottom:0}
+[data-theme=tree] header .pill{background:transparent;border:1.5px solid #5a669f;color:#eef0ff}
+[data-theme=tree] header .pill.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+[data-theme=tree] .btn,[data-theme=tree] .pill{border:1.5px solid var(--text);background:transparent}
+[data-theme=tree] .pill.on,[data-theme=tree] .btn.current{background:var(--text);border-color:var(--text);color:var(--bg);box-shadow:none}
+[data-theme=tree] .btn.current .tbadge,[data-theme=tree] .btn.current small{color:var(--bg)}
+[data-theme=tree] .row .btn{border-radius:28px;min-height:50px;font-size:1rem}
+[data-theme=tree] .row .btn[data-a^=level]{border-radius:50%;flex:0 0 auto;width:48px;min-height:48px;align-self:center}
+[data-theme=tree] .row .btn[data-a^=level].current{background:var(--accent);color:var(--on-accent);border-color:var(--text)}
+[data-theme=tree] .row:has([data-a^=level]){justify-content:space-between}
+[data-theme=tree] .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+[data-theme=tree] .mode{border:0;border-bottom:1.5px solid var(--line);border-radius:0;background:none;min-height:60px;padding:8px 0;align-items:flex-start;justify-content:center;gap:6px;color:var(--text);box-shadow:none}
+[data-theme=tree] .mode .sw{display:none}
+[data-theme=tree] .mode .dots{display:flex}
+[data-theme=tree] .mode .lbl{text-align:left;font-size:.95rem;padding:0 5px;margin-left:-5px;border-radius:5px}
+[data-theme=tree] .mode .lbl b{display:none}
+[data-theme=tree] .mode.current{background:none;color:var(--text)}
+[data-theme=tree] .mode.current .lbl{background:var(--accent);color:var(--on-accent);font-weight:800}
+[data-theme=tree] .card{border:0}
+[data-theme=tree] .add{border-color:var(--text)}
+[data-theme=tree] .tabs{left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);margin:0 auto;max-width:496px;padding:6px;border:0;border-radius:32px;color:#eef0ff}
+[data-theme=tree] .tabs .pill{border:0;color:#eef0ff}
+[data-theme=tree] .tabs .pill.on{background:var(--accent);color:var(--on-accent);font-weight:800}
+
+.hero-tree{position:relative;background:#0c1230;color:#eef0ff;margin:0 -16px 6px;border-radius:0 0 34px 34px;padding:4px 22px 14px;min-height:376px;overflow:hidden}
+.hero-tree .words{position:relative;z-index:1;max-width:46%}
+.hero-tree b{display:block;font-size:2rem;font-weight:800;line-height:1.02}
+.hero-tree span{display:block;margin-top:8px;color:#aeb6e4;font-size:.95rem}
+.hero-tree svg{position:absolute;right:4px;bottom:6px;height:364px;width:auto;max-width:68%}
+.hero-tree .flash .bulb{animation:flash 1s steps(1) infinite}
+.hero-tree .breathe .bulb{animation:breathe 3.2s ease-in-out infinite}
+.hero-tree .wave .bulb{animation:breathe 2.4s ease-in-out infinite;animation-delay:var(--d)}
+/* slo-glo: every picture of the tree cross-fades through the static modes */
+.slo .bulb .tint,.hero-sweater.slo .bulb rect,.slo rect.bulb{animation:sloglo 16s ease-in-out infinite}
+@keyframes sloglo{0%,15%{fill:var(--s0)}25%,40%{fill:var(--s1)}50%,65%{fill:var(--s2)}75%,90%{fill:var(--s3)}100%{fill:var(--s0)}}
+@media (prefers-reduced-motion:reduce){.hero-tree .bulb,.slo .bulb .tint,.slo rect.bulb,.dots i{animation:none!important}}
+
+/* ================= box: a 1960s box of Christmas lights ================= */
+[data-theme=box]{
+  color-scheme:dark;
+  --bg:#a92a1c; --card:#f6ecd0; --line:#f6ecd0; --text:#f6ecd0; --mute:#f6ecd0;
+  --accent:#ffd66b; --on-accent:#1e1a12; --accent-text:#ffd66b; --bad:#ffe0a3;
+  --tip:#fff7e0; --nav:#14432f; --key:transparent; --seg:#8d2115;
+  --font:"Oswald","Arial Narrow",sans-serif; --head:"Alfa Slab One",Georgia,serif;
+  --radius:4px;
+}
+/* cream panels use dark ink */
+[data-theme=box] :is(.card,dialog,.grid,#toast){
+  color-scheme:light;
+  --text:#1e1a12; --mute:#574d35; --line:#1e1a1240; --accent-text:#14432f; --bad:#97200f;
+  --c-ok:#14602d; --c-good:#3f6212; --c-warn:#7a4a00; --c-bad:#97200f; --c-blue:#134a99;
+  color:var(--text)}
+[data-theme=box] h1,[data-theme=box] h2,[data-theme=box] h3{font-weight:400}
+[data-theme=box] h2{color:var(--accent);font-size:1.15rem}
+[data-theme=box] .logo{display:none}
+[data-theme=box] header{border:3px solid var(--text);outline:1px solid var(--text);outline-offset:4px;margin:4px 5px 20px;padding:10px 12px}
+[data-theme=box] h1{font-size:2rem;line-height:1.1;text-shadow:3px 3px 0 #14432f}
+[data-theme=box] .brand>h1::after{content:"11 DAZZLING EFFECTS";display:block;font:500 .75rem var(--font);letter-spacing:.24em;text-shadow:none;color:var(--accent)}
+[data-theme=box] .btn,[data-theme=box] .pill{border:2px solid var(--line);background:transparent;border-radius:4px;letter-spacing:.04em}
+[data-theme=box] .pill.on,[data-theme=box] .btn.current{background:var(--text);border-color:var(--text);color:#8d2115;box-shadow:none}
+[data-theme=box] .btn.current .tbadge,[data-theme=box] .btn.current small{color:#8d2115}
+[data-theme=box] .btn small{color:inherit}
+[data-theme=box] .row .btn{border-width:3px;min-height:56px}
+[data-theme=box] .row .btn[data-a=on],[data-theme=box] .row .btn[data-a=off]{font:1.5rem var(--head)}
+[data-theme=box] .row .btn[data-a^=level]{border-radius:50%;flex:0 0 auto;width:50px;min-height:50px;align-self:center;font:1.15rem var(--head);border-width:2px}
+[data-theme=box] .row .btn[data-a^=level].current{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+[data-theme=box] .row:has([data-a^=level]){justify-content:space-between}
+[data-theme=box] .row .btn[data-a^=timer].current{background:var(--accent);border-color:var(--text);color:var(--on-accent)}
+[data-theme=box] .row .btn[data-a^=timer].current .tbadge{color:var(--on-accent)}
+[data-theme=box] .grid{grid-template-columns:1fr;gap:0;background:var(--card);border-radius:4px;padding:4px 10px}
+[data-theme=box] .mode{flex-direction:row;align-items:center;gap:10px;min-height:48px;padding:6px;border:0;border-radius:0;border-bottom:1px solid var(--line);color:var(--text);text-align:left}
+[data-theme=box] .mode:last-child{border-bottom:0}
+[data-theme=box] .mode .sw{display:none}
+[data-theme=box] .mode .lbl{order:0;flex:1;display:flex;align-items:center;gap:10px;font-size:1.05rem;text-transform:uppercase;text-align:left}
+[data-theme=box] .mode .lbl b{font:400 1.2rem var(--head);min-width:30px;color:inherit}
+[data-theme=box] .mode .dots{display:flex;order:1}
+[data-theme=box] .mode .dots i{width:10px;height:15px;border-radius:50%/65% 65% 35% 35%;box-shadow:0 0 0 1.5px #1e1a12}
+[data-theme=box] .mode.current{background:#14432f;color:#f6ecd0}
+[data-theme=box] .mode.current .lbl b{color:#f6ecd0}
+[data-theme=box] .editing .mode::after{position:static;order:2;flex:none}
+[data-theme=box] .card{border:0}
+[data-theme=box] .card .pill.on,[data-theme=box] dialog .pill.on,[data-theme=box] dialog .foot .primary{background:#14432f;border-color:#14432f;color:#f6ecd0}
+[data-theme=box] dialog{background:var(--card)}
+[data-theme=box] :is(.card,dialog) .tog input:checked+i{background:#14432f}
+[data-theme=box] :is(.card,dialog) .tog input:checked+i::after{background:#f6ecd0}
+[data-theme=box] :is(.card,dialog) .tog i{background:#8d806055}
+[data-theme=box] .tog i::after{background:#fffaf0}
+[data-theme=box] .card .eta,[data-theme=box] .card .nextline,[data-theme=box] .logrow .src{color:#14432f}
+[data-theme=box] .add{border-color:var(--text)}
+[data-theme=box] .tabs{border-top:4px solid #f6ecd0;font-size:.9rem;letter-spacing:.1em;text-transform:uppercase;color:#f6ecd0}
+[data-theme=box] .tabs .pill{border:0;border-radius:0;color:#f6ecd0}
+[data-theme=box] .tabs .pill.on{background:#f6ecd0;color:#14432f}
+
+[data-theme=box] dialog :is(input,select),[data-theme=box] dialog .chip{background:#fffaf0}
+[data-theme=remote] dialog :is(input,select),[data-theme=remote] dialog .chip{background:#f2f0ea}
+
+[data-theme=remote] .tabs .pill,[data-theme=box] .tabs .pill{text-transform:inherit;letter-spacing:inherit}
+[data-theme=remote] .tabs{letter-spacing:.08em}
+[data-theme=box] .tabs{letter-spacing:.06em}
+[data-theme=modern] .tog input:not(:checked)+i::after{background:#fff;box-shadow:0 1px 3px #0006}
+
+/* ================= dark versions (modern's is at the top) ================= */
+
+/* remote: the same gadget in charcoal plastic */
+[data-theme=remote][data-mode=dark]{
+  color-scheme:dark;
+  --bg:#222220; --card:#2e2e2b; --line:#4c4b46; --text:#eeebe4; --mute:#bcb8ae;
+  --accent-text:#ff9d70; --bad:#ff9d8c;
+  --tip:#3a3a36; --nav:#191917; --key:#41403b; --seg:#141413; --shadow:#0b0b0a;
+  --c-ok:#6ddc92; --c-good:#b0dd66; --c-warn:#ffc65c; --c-bad:#ff9d8c; --c-blue:#80b9ff;
+}
+[data-theme=remote][data-mode=dark] .row .btn[data-a=off]{background:#0f0f0e;box-shadow:0 4px 0 #000,inset 0 0 0 1px #5d5b54}
+[data-theme=remote][data-mode=dark] .row .btn[data-a=on].current,[data-theme=remote][data-mode=dark] .row .btn[data-a=off].current{outline-color:#eeebe4}
+[data-theme=remote][data-mode=dark] .row .btn[data-a^=timer].current{background:#0f0f0e;box-shadow:0 3px 0 #000,inset 0 0 0 1px #c9f27b}
+[data-theme=remote][data-mode=dark] .mode.current{background:var(--accent);color:var(--on-accent);box-shadow:0 3px 0 #9e3a10}
+[data-theme=remote][data-mode=dark] .hero-remote{box-shadow:inset 0 2px 6px #000a,0 0 0 1px #4c4b46}
+[data-theme=remote][data-mode=dark] dialog :is(input,select),[data-theme=remote][data-mode=dark] dialog .chip{background:#1d1d1b}
+
+/* tree: night under the tree too */
+[data-theme=tree][data-mode=dark]{
+  color-scheme:dark;
+  --bg:#1a1f3d; --card:#252b50; --line:#3d4573; --text:#eef0ff; --mute:#b3bae6;
+  --accent-text:#ffd978; --bad:#ffa39a;
+  --tip:#1a1f3d; --nav:#070a1c; --key:#252b50; --seg:#12162f;
+  --c-ok:#6ee69a; --c-good:#b6e46c; --c-warn:#ffcd66; --c-bad:#ffa39a; --c-blue:#8cc0ff;
+}
+[data-theme=tree][data-mode=dark] .tabs{box-shadow:0 0 0 1px #3d4573}
+
+/* box: the same box with the lamp turned down */
+[data-theme=box][data-mode=dark]{
+  --bg:#260c08; --card:#44180f; --line:#e9d9b4; --text:#f0e2c0; --mute:#f0e2c0;
+  --tip:#2f100a; --nav:#0d281c; --seg:#1a0805;
+}
+[data-theme=box][data-mode=dark] :is(.card,dialog,.grid,#toast){
+  color-scheme:dark;
+  --text:#f0e2c0; --mute:#d2bf95; --line:#f0e2c038; --accent-text:#ffd66b; --bad:#ffab98;
+  --c-ok:#7fdc9a; --c-good:#b9dc70; --c-warn:#ffc65c; --c-bad:#ffab98; --c-blue:#8cc0ff}
+[data-theme=box][data-mode=dark] dialog :is(input,select),[data-theme=box][data-mode=dark] dialog .chip{background:#2a0e08}
+[data-theme=box][data-mode=dark] .mode.current{background:#1d6444;color:#fff6dd}
+[data-theme=box][data-mode=dark] :is(.card,dialog) .tog input:checked+i{background:#ffd66b}
+[data-theme=box][data-mode=dark] :is(.card,dialog) .tog input:checked+i::after{background:#260c08}
+[data-theme=box][data-mode=dark] :is(.card .eta,.card .nextline,.logrow .src){color:#ffd66b}
+[data-theme=box][data-mode=dark] .card .pill.on,[data-theme=box][data-mode=dark] dialog .pill.on,[data-theme=box][data-mode=dark] dialog .foot .primary{background:#ffd66b;border-color:#ffd66b;color:#1e1a12}
+
+/* ================= shared by sweater, 8-bit and snow globe ================= */
+:is([data-theme=sweater],[data-theme=pixel],[data-theme=globe]) .logo{display:none}
+:is([data-theme=sweater],[data-theme=pixel],[data-theme=globe]) .tabs .pill{border-radius:0}
+.hero-art .bulbs.flash .bulb{animation:flash 1s steps(1) infinite}
+.hero-art .bulbs.breathe .bulb{animation:breathe 3.2s ease-in-out infinite}
+.hero-art .bulbs.wave .bulb{animation:breathe 2.4s ease-in-out infinite;animation-delay:var(--d)}
+@media (prefers-reduced-motion:reduce){.hero-art *{animation:none!important}}
+
+/* ================= sweater: an ugly Christmas sweater ================= */
+[data-theme=sweater]{
+  color-scheme:light;
+  --bg:#f3e9d4; --card:#fffaf0; --line:#cdbb98; --text:#1d3b2e; --mute:#4f6154;
+  --accent:#b8322a; --on-accent:#fff6e4; --accent-text:#9c2820; --bad:#9c2018;
+  --tip:#f3e9d4; --nav:#1f5240; --key:#fffaf0; --seg:#e6d8bb;
+  --c-ok:#14602d; --c-good:#3f6212; --c-warn:#7a4a00; --c-bad:#9c2018; --c-blue:#134a99;
+  --font:"Nunito",system-ui,sans-serif; --head:"Lilita One",system-ui,sans-serif; --radius:16px;
+}
+[data-theme=sweater][data-mode=dark]{
+  color-scheme:dark;
+  --bg:#1a4636; --card:#235744; --line:#4d7d69; --text:#f7eedc; --mute:#cfdcc9;
+  --accent:#ffd24d; --on-accent:#1b2b24; --accent-text:#ffd24d; --bad:#ffb4a8;
+  --tip:#143428; --nav:#102c22; --key:#235744; --seg:#133529;
+  --c-ok:#8ef0ad; --c-good:#c4ea80; --c-warn:#ffd270; --c-bad:#ffb4a8; --c-blue:#a8d0ff;
+}
+/* the knit */
+[data-theme=sweater] body{background:var(--bg) repeating-linear-gradient(90deg,#0000000c 0 3px,transparent 3px 8px);font-weight:700}
+[data-theme=sweater] main::before{content:"";display:block;height:20px;margin:calc(-1 * (env(safe-area-inset-top,0px) + 14px)) -16px 10px;
+  padding-top:env(safe-area-inset-top,0px);background:conic-gradient(from 135deg at top,transparent 90deg,#b8322a 0) bottom/22px 20px repeat-x}
+[data-theme=sweater] h1,[data-theme=sweater] h2,[data-theme=sweater] h3{font-weight:400;letter-spacing:.03em}
+[data-theme=sweater] h1{font-size:2rem;text-transform:uppercase}
+[data-theme=sweater] h2{font-size:1.2rem;color:var(--text)}
+[data-theme=sweater] .btn,[data-theme=sweater] .pill{border:3px dashed var(--text);background:transparent}
+[data-theme=sweater] .pill.on,[data-theme=sweater] .btn.current{background:var(--accent);border-color:var(--text);color:var(--on-accent);box-shadow:none}
+[data-theme=sweater] .btn.current .tbadge,[data-theme=sweater] .btn.current small{color:var(--on-accent)}
+[data-theme=sweater] .row .btn{border-radius:28px;min-height:54px;font:1.25rem var(--head)}
+[data-theme=sweater] .row .btn[data-a^=level]{border-radius:50%;border-style:solid;flex:0 0 auto;width:48px;min-height:48px;align-self:center;font-size:1.15rem}
+[data-theme=sweater] .row:has([data-a^=level]){justify-content:space-between}
+[data-theme=sweater] .row .btn[data-a^=timer]{font-size:1.05rem}
+/* modes are sewn-on buttons */
+[data-theme=sweater] .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 8px}
+[data-theme=sweater] .mode,[data-theme=sweater] .mode.current{border:0;background:none;padding:2px 0;min-height:0;gap:7px;justify-content:flex-start;color:var(--text);box-shadow:none}
+[data-theme=sweater] .mode .sw{width:56px;height:56px;box-shadow:inset 0 0 0 5px #0000002e,0 2px 3px #0005;
+  background:radial-gradient(circle at 40% 40%,#14241d 0 3.5px,transparent 4px),radial-gradient(circle at 60% 40%,#14241d 0 3.5px,transparent 4px),
+  radial-gradient(circle at 40% 60%,#14241d 0 3.5px,transparent 4px),radial-gradient(circle at 60% 60%,#14241d 0 3.5px,transparent 4px),var(--c)!important}
+[data-theme=sweater] .mode.current .sw{box-shadow:inset 0 0 0 5px #0000002e,0 0 0 4px var(--bg),0 0 0 8px var(--text)}
+[data-theme=sweater] .mode .lbl{font-size:.75rem;line-height:1.15}
+[data-theme=sweater] .mode .lbl b{display:none}
+[data-theme=sweater] .mode.current .lbl{font-weight:800;text-decoration:underline;text-underline-offset:3px}
+[data-theme=sweater] .card{border:2px dashed var(--line)}
+[data-theme=sweater] .add{border-color:var(--text)}
+[data-theme=sweater] .tabs{border-top:6px solid #b8322a;font:1rem var(--head);color:#f7eedc}
+[data-theme=sweater] .tabs .pill{border:0;color:#f7eedc;font:inherit}
+[data-theme=sweater] .tabs .pill.on{background:#b8322a;color:#fff6e4}
+
+.hero-sweater{margin:0 -16px;background:#b8322a;border-top:4px dashed #f7eedc;border-bottom:4px dashed #f7eedc;padding:10px 0;display:flex;justify-content:center}
+.hero-sweater svg{width:min(72%,270px);height:auto}
+.hero-caption{text-align:center;margin:10px 0 0;font-weight:800}
+
+/* ================= pixel: an 8-bit game ================= */
+[data-theme=pixel]{
+  color-scheme:light;
+  font-size:18px;
+  --bg:#cdefff; --card:#ffffff; --line:#12102a; --text:#12102a; --mute:#3d3a66;
+  --accent:#ffd23f; --on-accent:#12102a; --accent-text:#7a2a00; --bad:#b0003a;
+  --tip:#ffffff; --nav:#12102a; --key:#ffffff; --seg:#a8dcf5;
+  --c-ok:#00702a; --c-good:#47700f; --c-warn:#815300; --c-bad:#b0003a; --c-blue:#1450a8;
+  --font:"VT323",ui-monospace,monospace; --head:"Press Start 2P",ui-monospace,monospace; --radius:0px;
+}
+[data-theme=pixel][data-mode=dark]{
+  color-scheme:dark;
+  --bg:#12102a; --card:#1d2b53; --line:#8b86b8; --text:#f4f4f4; --mute:#c2c3d7;
+  --accent-text:#ffd23f; --bad:#ff8fab;
+  --tip:#000000; --nav:#000000; --key:#000000; --seg:#000000;
+  --c-ok:#4dff7a; --c-good:#c4ea60; --c-warn:#ffd270; --c-bad:#ff8fab; --c-blue:#7cc8ff;
+}
+[data-theme=pixel] *{border-radius:0!important}
+[data-theme=pixel] body{line-height:1.2}
+[data-theme=pixel] h1,[data-theme=pixel] h2,[data-theme=pixel] h3{font-weight:400;letter-spacing:0;text-transform:uppercase}
+[data-theme=pixel] h1{font-size:.8rem;color:var(--accent-text)}
+[data-theme=pixel] h2{font-size:.6rem;color:var(--text)}
+[data-theme=pixel] .card h3,[data-theme=pixel] dialog h3{font-size:.65rem;line-height:1.6}
+[data-theme=pixel] .btn,[data-theme=pixel] .pill{border:3px solid var(--text);background:var(--key);box-shadow:4px 4px 0 #0007}
+[data-theme=pixel] .btn:active,[data-theme=pixel] .pill:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #0007}
+[data-theme=pixel] .pill.on,[data-theme=pixel] .btn.current{background:var(--accent);color:var(--on-accent);border-color:var(--text)}
+[data-theme=pixel] .btn.current .tbadge,[data-theme=pixel] .btn.current small{color:var(--on-accent)}
+[data-theme=pixel] .row{gap:10px}
+[data-theme=pixel] .row .btn{min-height:52px;font-size:1.25rem}
+[data-theme=pixel] .row .btn[data-a=on],[data-theme=pixel] .row .btn[data-a=off]{font:.75rem var(--head);background:#00e436;color:#06230b}
+[data-theme=pixel] .row .btn[data-a=off]{background:#ff004d;color:#14000a}
+[data-theme=pixel] .row .btn[data-a=on].current,[data-theme=pixel] .row .btn[data-a=off].current{outline:4px solid var(--accent);outline-offset:3px}
+[data-theme=pixel] .row .btn[data-a^=level].current{background:#ff004d;color:#14000a}
+[data-theme=pixel] .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+[data-theme=pixel] .mode{min-height:72px;padding:9px 2px 6px;justify-content:space-between;gap:6px;color:var(--text)}
+[data-theme=pixel] .mode .sw{display:none}
+[data-theme=pixel] .mode .dots{display:flex;gap:0}
+[data-theme=pixel] .mode .dots i{width:9px;height:9px;box-shadow:none}
+[data-theme=pixel] .mode .lbl{font-size:.85rem;line-height:.95}
+[data-theme=pixel] .mode .lbl b{display:none}
+[data-theme=pixel] .mode.current{background:var(--accent);color:var(--on-accent)}
+[data-theme=pixel] .card{border:4px solid var(--text)}
+[data-theme=pixel] .add{border-color:var(--text)}
+[data-theme=pixel] .tabs{border-top:4px solid #f4f4f4;color:#f4f4f4;text-transform:uppercase}
+[data-theme=pixel] .tabs .pill{border:0;background:none;box-shadow:none;color:#f4f4f4}
+[data-theme=pixel] .tabs .pill.on{background:#ffd23f;color:#12102a}
+
+.hero-pixel .scene{border:4px solid var(--text);background:#1d2b53;display:flex;flex-direction:column;align-items:center;padding-top:10px}
+.hero-pixel svg{width:min(66%,240px);height:auto;display:block}
+.hero-pixel .ground{width:100%;height:18px;background:#f4f4f4;border-top:5px solid #c2c3c7}
+.hero-pixel .say{border:4px solid var(--text);background:#000;color:#f4f4f4;padding:8px 12px;margin-top:10px;text-transform:uppercase}
+
+/* ================= globe: a snow globe on the mantel ================= */
+[data-theme=globe]{
+  color-scheme:light;
+  --bg:#dce8ef; --card:#f4f9fc; --line:#a9c0cf; --text:#16324a; --mute:#45607a;
+  --accent:#a8332c; --on-accent:#ffffff; --accent-text:#8e2520; --bad:#a8201a;
+  --tip:#ffffff; --nav:#f4f9fc; --key:#ffffff; --seg:#c8d9e4;
+  --c-ok:#11703a; --c-good:#47700f; --c-warn:#815300; --c-bad:#a8201a; --c-blue:#1c55b0;
+  --font:"Karla",system-ui,sans-serif; --head:"Playfair Display",Georgia,serif; --radius:18px;
+}
+[data-theme=globe][data-mode=dark]{
+  color-scheme:dark;
+  --bg:#0e1c2b; --card:#182c40; --line:#35536d; --text:#e8f2f8; --mute:#a9c0d2;
+  --accent:#e8c877; --on-accent:#2a1c08; --accent-text:#f0d48a; --bad:#ffa39a;
+  --tip:#0e1c2b; --nav:#0a1521; --key:#182c40; --seg:#091420;
+  --c-ok:#6ee69a; --c-good:#b6e46c; --c-warn:#ffcd66; --c-bad:#ffa39a; --c-blue:#8cc0ff;
+}
+[data-theme=globe] body{font-weight:500}
+[data-theme=globe] h1,[data-theme=globe] h2,[data-theme=globe] h3{font-weight:700}
+[data-theme=globe] h1{font-style:italic;font-weight:600;font-size:1.8rem}
+[data-theme=globe] h2{font-size:1.1rem;color:var(--text)}
+[data-theme=globe] .btn,[data-theme=globe] .pill{border:2px solid var(--text);background:transparent;font-weight:700}
+[data-theme=globe] .pill.on,[data-theme=globe] .btn.current{background:var(--accent);border-color:var(--accent);color:var(--on-accent);box-shadow:none}
+[data-theme=globe] .btn.current .tbadge,[data-theme=globe] .btn.current small{color:var(--on-accent)}
+[data-theme=globe] .row .btn{border-radius:28px;min-height:50px;font-size:1rem}
+[data-theme=globe] .row .btn[data-a^=level]{border-radius:50%;flex:0 0 auto;width:48px;min-height:48px;align-self:center}
+[data-theme=globe] .row:has([data-a^=level]){justify-content:space-between}
+[data-theme=globe] .grid{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+[data-theme=globe] .mode{flex-direction:row;gap:8px;min-height:44px;padding:0 15px;border:0;border-radius:22px;background:var(--key);color:var(--text);font-size:.9rem}
+[data-theme=globe] .mode .sw{width:13px;height:13px;box-shadow:0 0 0 1px #0004}
+[data-theme=globe] .mode .lbl b{display:none}
+[data-theme=globe] .mode.current{background:var(--accent);color:var(--on-accent)}
+[data-theme=globe] .editing .mode{padding-right:26px}
+[data-theme=globe] .card{border:1px solid var(--line)}
+[data-theme=globe] .add{border-color:var(--text)}
+[data-theme=globe] .tabs{border-top:1px solid var(--line);font:700 .95rem var(--head);color:var(--text)}
+[data-theme=globe] .tabs .pill{border:0;background:none;color:var(--text);font:400 .95rem var(--head)}
+[data-theme=globe] .tabs .pill.on{background:none;color:var(--text);font-weight:700;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:3px;text-underline-offset:7px}
+
+.hero-globe{display:flex;flex-direction:column;align-items:center;padding:4px 0}
+.hero-globe svg{width:min(88%,300px);height:auto;border-radius:50%;border:5px solid #fff;box-shadow:0 0 0 1px #9db6c6}
+.hero-globe .base{position:relative;margin-top:-12px;width:min(86%,290px);min-height:58px;background:#7a4a2b;border-radius:10px 10px 18px 18px;display:flex;align-items:center;justify-content:center;padding:8px}
+.hero-globe .plate{background:#e8c877;color:#3a2410;border-radius:4px;padding:4px 12px;font:700 .85rem var(--head);text-align:center}
+.hero-globe .flake{animation:snow var(--t) linear var(--d) infinite}
+@keyframes snow{0%{transform:translateY(-30px);opacity:0}25%,75%{opacity:.95}100%{transform:translateY(60px);opacity:0}}
+[data-theme=globe][data-mode=dark] .hero-globe svg{border-color:#7f9cb3;box-shadow:0 0 40px -8px #7fb4e0}
+
+/* tree: the title and tree stay put on the Lights tab, and the buttons slide up over them */
+[data-theme=tree] body[data-tab=lights] header{position:sticky;top:0;z-index:0;height:calc(env(safe-area-inset-top,0px) + 70px)}
+[data-theme=tree] #hero{position:sticky;top:calc(env(safe-area-inset-top,0px) + 70px);z-index:0;margin:0}
+[data-theme=tree] .hero-tree{margin-bottom:0;border-radius:0;min-height:400px}
+[data-theme=tree] .hero-tree svg{bottom:30px}
+[data-theme=tree] :is(#lights,#hint){position:relative;z-index:1;background:var(--bg);margin:-28px -16px 0;padding:6px 16px 0;border-radius:28px 28px 0 0;box-shadow:0 -10px 16px -8px #0007}
+[data-theme=tree] #hint{padding-top:18px}
+[data-theme=tree] #hint:not([hidden])+#lights{margin-top:0;border-radius:0;box-shadow:none}
+
+/* tree: the tab highlight follows the bar's rounded ends */
+[data-theme=tree] .tabs .pill:first-child{border-radius:26px 12px 12px 26px}
+[data-theme=tree] .tabs .pill:last-child{border-radius:12px 26px 26px 12px}

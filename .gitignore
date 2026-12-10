@@ -1,0 +1,17 @@
+# made by the app on the Pi (private: location, PIN hash, tokens, activity)
+data.json
+device.json
+activity.jsonl
+bridge_config.json
+bridge_state.json
+*.tmp
+
+# your own recorded remote codes (record_codes.sh makes them)
+codes/
+
+__pycache__/
+dist/
+.vercel
+backup/
+# the guide now lives in README.md
+Tree Lights Wi-Fi IR Controller Build Guide.md
