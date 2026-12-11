@@ -6,9 +6,9 @@ Raspberry Pi Zero WH that sends IR codes to Christmas tree lights. Flask app (`a
 - `app.py` backend; `sun.py` sunrise/sunset maths; `static/index.html` the UI (vanilla JS); `static/themes.css` the seven themes; `static/fonts/` self-hosted theme fonts; `static/tree.webp` the owner's tree photo (cut out), used by the tree and globe themes with bulbs at `BULB_ROWS` coordinates
 - Themes: modern (default, follows light/dark), remote, tree, box, sweater, pixel, globe. Set by `<html data-theme>`, saved per device in localStorage `tl-theme`. Each has light and dark: `<html data-mode>`, chosen System/Light/Dark (localStorage `tl-mode`, default system). Check any UI change in all seven themes, both modes.
 - `backup/index.before-themes.html` is the UI from before themes
-- `demo/` runs the real page against a pretend backend and tree (`python3 demo/serve.py`, port 8800). When an API route or its data changes, update `demo/demo.js` to match.
+- `demo/` runs the real page against a pretend backend and tree (`python3 demo/serve.py`, port 8800). When an API route or its data changes, update `demo/demo.js` to match. It is live at https://treelights-gamma.vercel.app: Vercel runs `demo/build.py` (see `vercel.json`) when `main` is pushed.
 - `README.md` is the build guide; keep it in sync per feature (the old separate guide file is no longer in git).
-- `codes/*.txt` recorded IR codes live on the Pi only (made with `record_codes.sh`)
+- `codes/*.txt` recorded IR codes are gitignored; the ones in use live on the Pi (made with `record_codes.sh`)
 - Runtime files, not in the repo: `data.json`, `device.json`, `activity.jsonl`, `bridge_config.json`, `bridge_state.json`
 - Services: `treelights`, `treelights-bridge` (`install_service.sh`, `install_bridge_service.sh`)
 

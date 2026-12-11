@@ -6,7 +6,9 @@ Control Christmas tree lights from your phone. A Raspberry Pi Zero learns the li
 
 ## Try the demo
 
-No Raspberry Pi or lights needed, only Python 3:
+**[Open the live demo](https://treelights-gamma.vercel.app)**. No Raspberry Pi or lights needed.
+
+Or run it yourself, which only needs Python 3:
 
 ```
 git clone https://github.com/mjrinker/treelights.git
@@ -14,7 +16,7 @@ cd treelights
 python3 demo/serve.py
 ```
 
-Open http://localhost:8800. It is the real app talking to a pretend tree. Tap **Tree** on the right edge to slide the tree out (it starts open on a wide screen), then press buttons and watch it change.
+Then open http://localhost:8800. Either way, it is the real app talking to a pretend tree. Tap **Tree** on the right edge to slide the tree out (it starts open on a wide screen), then press buttons and watch it change.
 
 The pretend backend runs in your browser: nothing is sent anywhere, and your changes stay in that browser until you press **Reset the demo**. Vacation mode's random evening and the Pi power schedules can be set up but don't do anything in the demo.
 
