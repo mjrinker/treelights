@@ -6,7 +6,7 @@ Control Christmas tree lights from your phone. A Raspberry Pi Zero learns the li
 
 ## Try the demo
 
-**[Open the live demo](https://treelights-gamma.vercel.app)**. No Raspberry Pi or lights needed.
+**[Open the live demo](https://treelights-mjrinker.vercel.app)**. No Raspberry Pi or lights needed.
 
 Or run it yourself, which only needs Python 3:
 
